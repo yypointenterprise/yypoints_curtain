@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YY Points Enterprise | JB & 新加坡窗帘专家 · 免费上门估价</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF7;
+    --bg-alt: #F1ECDD;
+    --ink: #262420;
+    --ink-soft: #57534A;
+    --green: #5CFF5C;
+    --green-deep: #1B6B3A;
+    --green-deeper: #124A28;
+    --border: #E2DACB;
+    --card-bg: #FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--green-deep);
+  }
+
+  /* ===== pleat divider (signature element) ===== */
+  .pleat{
+    width:100%; height:34px; display:block;
+  }
+  .pleat path{fill:var(--bg-alt);}
+  .pleat.flip path{fill:var(--bg);}
+
+  /* ===== sticky WhatsApp float ===== */
+  .wa-float{
+    position:fixed; right:20px; bottom:20px; z-index:60;
+    background:var(--green); color:var(--green-deeper);
+    width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.18);
+    font-size:28px; font-weight:700;
+  }
+
+  /* ===== header ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,247,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:18px;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:8px; background:var(--green);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--green-deeper); font-weight:800; font-size:15px;
+  }
+  .nav-cta{
+    background:var(--green); color:var(--green-deeper);
+    padding:10px 20px; border-radius:999px; font-weight:700; font-size:14px;
+  }
+
+  /* ===== hero ===== */
+  .hero{padding:64px 0 48px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;}
+  .hero h1{font-size:44px; line-height:1.15; margin:16px 0 18px;}
+  .hero p.lead{font-size:18px; color:var(--ink-soft); margin-bottom:28px; max-width:460px;}
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--green); color:var(--green-deeper);
+    padding:16px 28px; border-radius:999px; font-weight:700; font-size:16px;
+    box-shadow:0 4px 0 var(--green-deeper);
+  }
+  .btn-secondary{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--green-deep); font-weight:700; font-size:15px;
+    border-bottom:2px solid var(--green-deep); padding-bottom:2px;
+  }
+  .hero-actions{display:flex; align-items:center; gap:28px; flex-wrap:wrap;}
+  .hero-visual{
+    position:relative; aspect-ratio:4/5; border-radius:20px; overflow:hidden;
+    background:linear-gradient(180deg,#EFE7D3 0%, #E4D9BE 100%);
+    display:flex; align-items:flex-end;
+  }
+  .hero-folds{width:100%;}
+
+  /* ===== trust bar ===== */
+  .trust-bar{background:var(--bg-alt); padding:34px 0;}
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  .trust-item .num{font-family:'Fraunces',serif; font-size:20px; font-weight:600; color:var(--green-deep); margin-bottom:4px;}
+  .trust-item .lbl{font-size:14px; color:var(--ink-soft);}
+
+  /* ===== section common ===== */
+  section{padding:72px 0;}
+  .section-head{max-width:600px; margin-bottom:44px;}
+  .section-head h2{font-size:32px; margin-top:10px;}
+  .section-head p{color:var(--ink-soft); margin-top:12px; font-size:16px;}
+
+  /* ===== products (fabric swatch cards) ===== */
+  .product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .swatch-card{
+    background:var(--card-bg); border:1px solid var(--border); border-radius:4px 4px 14px 14px;
+    overflow:hidden; position:relative;
+  }
+  .swatch-top{
+    height:150px; position:relative; overflow:hidden;
+  }
+  .swatch-fringe{
+    position:absolute; bottom:0; left:0; width:100%; height:14px;
+  }
+  .swatch-body{padding:22px;}
+  .swatch-body h3{font-size:19px; margin-bottom:8px;}
+  .swatch-body p{font-size:14.5px; color:var(--ink-soft); margin-bottom:16px;}
+  .swatch-link{font-size:14px; font-weight:700; color:var(--green-deep); display:inline-flex; align-items:center; gap:6px;}
+
+  /* ===== process ===== */
+  .process-list{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .process-step{
+    background:var(--card-bg); border:1px solid var(--border); border-radius:14px; padding:24px 20px;
+    position:relative;
+  }
+  .process-step .step-tag{
+    font-family:'Fraunces',serif; font-size:15px; font-weight:600; color:var(--green-deep);
+    margin-bottom:12px; display:block;
+  }
+  .process-step h3{font-size:16px; margin-bottom:6px;}
+  .process-step p{font-size:14px; color:var(--ink-soft);}
+
+  /* ===== gallery ===== */
+  .gallery-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .gallery-item{aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:linear-gradient(160deg,#EAE2CD,#DCCFAD);}
+
+  /* ===== coverage ===== */
+  .coverage-box{
+    background:var(--green-deeper); border-radius:20px; padding:48px; color:#EFFFF0;
+    display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center;
+  }
+  .coverage-box h2{color:#fff; font-size:28px; margin-bottom:12px;}
+  .coverage-box p{color:#CDEBD4; font-size:15px;}
+  .coverage-cities{display:flex; gap:14px; margin-top:20px; flex-wrap:wrap;}
+  .city-pill{background:rgba(92,255,92,0.16); border:1px solid rgba(92,255,92,0.4); color:var(--green); padding:8px 16px; border-radius:999px; font-size:13.5px; font-weight:700;}
+
+  /* ===== faq ===== */
+  .faq-item{border-bottom:1px solid var(--border); padding:20px 0;}
+  .faq-item h3{font-size:17px; font-weight:600; margin-bottom:8px;}
+  .faq-item p{font-size:15px; color:var(--ink-soft);}
+
+  /* ===== final cta ===== */
+  .final-cta{
+    background:var(--bg-alt); text-align:center; padding:80px 24px; border-radius:0;
+  }
+  .final-cta h2{font-size:34px; margin-bottom:14px;}
+  .final-cta p{color:var(--ink-soft); font-size:16px; margin-bottom:30px;}
+
+  footer{padding:40px 24px; text-align:center;}
+  footer .brand{justify-content:center; margin-bottom:8px;}
+  footer p{font-size:13.5px; color:var(--ink-soft);}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .trust-grid{grid-template-columns:repeat(2,1fr); gap:20px;}
+    .product-grid{grid-template-columns:1fr;}
+    .process-list{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .coverage-box{grid-template-columns:1fr;}
+    .nav-cta{padding:8px 14px; font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/60127392558?text=你好，我想咨询窗帘估价" class="wa-float" aria-label="WhatsApp 咨询" target="_blank">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.23.62 4.32 1.7 6.1L4 29l8.06-2.12a11.9 11.9 0 0 0 3.96.68C22.6 27.56 28 22.16 28 15.54 28 8.92 22.64 3 16.02 3z" fill="#124A28"/><path d="M12.1 9.9c-.3-.66-.6-.67-.88-.68h-.75c-.26 0-.68.1-1.04.5-.36.4-1.37 1.34-1.37 3.26 0 1.92 1.4 3.78 1.6 4.04.2.26 2.72 4.36 6.72 5.94 3.32 1.3 4-1.05 4.63-1.6.13-1.36.63-.7.63-1.4v-.98c0-.26-.2-.4-.42-.5l-1.86-.86c-.26-.12-.44-.18-.62.12-.18.3-.72.9-.88 1.08-.16.18-.32.2-.6.06-.28-.14-1.16-.42-2.2-1.34-.82-.72-1.36-1.6-1.52-1.88-.16-.28-.02-.42.12-.56.13-.13.28-.32.42-.48.14-.16.18-.28.28-.46.1-.18.05-.34-.02-.48-.07-.14-.6-1.52-.86-2.08z" fill="#5CFF5C"/></svg>
+</a>
+
+<header>
+  <nav class="wrap nav">
+    <div class="brand">
+      <div class="brand-mark">YY</div>
+      YY Points Enterprise
+    </div>
+    <a class="nav-cta" href="https://wa.me/60127392558" target="_blank">WhatsApp 估价</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Johor Bahru · Singapore</span>
+      <h1>为 JB 与新加坡的家<br>量身裁一扇好窗帘</h1>
+      <p class="lead">窗帘、罗马帘、卷帘一站式安装。免费上门测量估价，价格实惠，从看布料到挂上墙一次搞定。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://wa.me/60127392558?text=你好，我想预约免费上门估价" target="_blank">
+          WhatsApp 免费估价 →
+        </a>
+        <a class="btn-secondary" href="#products">看看产品</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.pexels.com/photos/6510943/pexels-photo-6510943.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="装有窗帘的明亮客厅" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<svg class="pleat" viewBox="0 0 400 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,34 L0,10 Q10,0 20,10 Q30,0 40,10 Q50,0 60,10 Q70,0 80,10 Q90,0 100,10 Q110,0 120,10 Q130,0 140,10 Q150,0 160,10 Q170,0 180,10 Q190,0 200,10 Q210,0 220,10 Q230,0 240,10 Q250,0 260,10 Q270,0 280,10 Q290,0 300,10 Q310,0 320,10 Q330,0 340,10 Q350,0 360,10 Q370,0 380,10 Q390,0 400,10 L400,34 Z"/>
+</svg>
+
+<div class="trust-bar">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><div class="num">免费</div><div class="lbl">上门测量估价</div></div>
+    <div class="trust-item"><div class="num">实惠</div><div class="lbl">价格公开透明</div></div>
+    <div class="trust-item"><div class="num">JB + SG</div><div class="lbl">跨境服务范围</div></div>
+    <div class="trust-item"><div class="num">专业</div><div class="lbl">安装与售后</div></div>
+  </div>
+</div>
+
+<svg class="pleat flip" viewBox="0 0 400 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,0 L0,24 Q10,34 20,24 Q30,34 40,24 Q50,34 60,24 Q70,34 80,24 Q90,34 100,24 Q110,34 120,24 Q130,34 140,24 Q150,34 160,24 Q170,34 180,24 Q190,34 200,24 Q210,34 220,24 Q230,34 240,24 Q250,34 260,24 Q270,34 280,24 Q290,34 300,24 Q310,34 320,24 Q330,34 340,24 Q350,34 360,24 Q370,34 380,24 Q390,34 400,24 L400,0 Z"/>
+</svg>
+
+<section id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">产品</span>
+      <h2>三种窗饰，一次估好</h2>
+      <p>不管你是要遮光睡个好觉，还是想让厨房浴室更清爽，我们都有合适的款式。</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="swatch-card">
+        <div class="swatch-top">
+          <img src="https://images.pexels.com/photos/462197/pexels-photo-462197.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="米色窗帘特写" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="swatch-body">
+          <h3>窗帘 Curtain</h3>
+          <p>遮光、透光、雪纱布料任选，客厅卧室都合适，风格随你搭配。</p>
+          <a class="swatch-link" href="https://wa.me/60127392558?text=你好，我想询问窗帘 Curtain 的价格" target="_blank">WhatsApp 询价 →</a>
+        </div>
+      </div>
+
+      <div class="swatch-card">
+        <div class="swatch-top">
+          <img src="https://images.pexels.com/photos/14688211/pexels-photo-14688211.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="窗户上的布帘特写" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="swatch-body">
+          <h3>罗马帘 Roman Blinds</h3>
+          <p>简约优雅的折叠造型，特别适合小窗户、厨房、浴室，提升空间质感。</p>
+          <a class="swatch-link" href="https://wa.me/60127392558?text=你好，我想询问罗马帘 Roman Blinds 的价格" target="_blank">WhatsApp 询价 →</a>
+        </div>
+      </div>
+
+      <div class="swatch-card">
+        <div class="swatch-top">
+          <img src="https://images.pexels.com/photos/24182748/pexels-photo-24182748.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="白色卷帘窗户特写" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="swatch-body">
+          <h3>卷帘 Roller Blinds</h3>
+          <p>操作简单一拉即可，也有防水防潮款，办公室与简约风家居的首选。</p>
+          <a class="swatch-link" href="https://wa.me/60127392558?text=你好，我想询问卷帘 Roller Blinds 的价格" target="_blank">WhatsApp 询价 →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">流程</span>
+      <h2>从联系到挂好，四步搞定</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-step">
+        <span class="step-tag">01</span>
+        <h3>WhatsApp 联系</h3>
+        <p>告诉我们你的需求和地址，我们尽快回复。</p>
+      </div>
+      <div class="process-step">
+        <span class="step-tag">02</span>
+        <h3>预约上门测量</h3>
+        <p>免费到府测量，顺便带布料样本给你挑选。</p>
+      </div>
+      <div class="process-step">
+        <span class="step-tag">03</span>
+        <h3>确认报价</h3>
+        <p>价格透明清楚，确认布料款式后即可下单。</p>
+      </div>
+      <div class="process-step">
+        <span class="step-tag">04</span>
+        <h3>专业安装</h3>
+        <p>师傅上门安装，完工当场验收才算完成。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">作品</span>
+      <h2>看看我们完成的家</h2>
+      <p>每一户的窗，我们都当自己家在装。</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/6510951/pexels-photo-6510951.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="现代客厅窗帘案例" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/6510948/pexels-photo-6510948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="明亮客厅窗帘案例" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/7168014/pexels-photo-7168014.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="舒适客厅窗帘案例" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/5900795/pexels-photo-5900795.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="温馨客厅窗帘案例" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/18252187/pexels-photo-18252187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="窗户窗帘案例特写" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/7424256/pexels-photo-7424256.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="彩色窗帘窗户案例" style="width:100%;height:100%;object-fit:cover;"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="coverage-box">
+      <div>
+        <span class="eyebrow" style="color:var(--green);">服务范围</span>
+        <h2>JB 本地上门，<br>新加坡也能预约</h2>
+        <p>不管你在 Johor Bahru 哪一区，或是住在新加坡想找 JB 价格的窗帘师傅，我们都能安排测量与估价。</p>
+      </div>
+      <div>
+        <div class="coverage-cities">
+          <span class="city-pill">Johor Bahru</span>
+          <span class="city-pill">Iskandar Puteri</span>
+          <span class="city-pill">Skudai</span>
+          <span class="city-pill">Pasir Gudang</span>
+          <span class="city-pill">Singapore</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head">
+      <span class="eyebrow">常见问题</span>
+      <h2>大家常问的几件事</h2>
+    </div>
+
+    <div class="faq-item">
+      <h3>上门估价真的免费吗？</h3>
+      <p>是的，测量与估价完全免费，不满意报价也不需要付任何费用。</p>
+    </div>
+    <div class="faq-item">
+      <h3>在新加坡的客户怎么安排测量？</h3>
+      <p>WhatsApp 告诉我们你的地址和方便的时间，我们会另外安排跨境测量档期。</p>
+    </div>
+    <div class="faq-item">
+      <h3>大概多久可以安装完成？</h3>
+      <p>视布料到货情况而定，一般测量后约 1-2 周内可以安排安装。</p>
+    </div>
+    <div class="faq-item">
+      <h3>布料和款式怎么选？</h3>
+      <p>上门测量时会带样本册给你现场挑选，也可以先在 WhatsApp 上传参考图片。</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 24px 72px;">
+  <div class="wrap final-cta" style="padding-left:0; padding-right:0;">
+    <h2>现在就预约免费估价</h2>
+    <p>WhatsApp 我们，告诉我们你家的窗户，剩下的交给 YY Points Enterprise。</p>
+    <a class="btn-primary" href="https://wa.me/60127392558?text=你好，我想预约免费上门估价" target="_blank">
+      📱 WhatsApp: +6012-7392558
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><div class="brand-mark">YY</div>YY Points Enterprise</div>
+  <p>窗帘 · 罗马帘 · 卷帘　|　服务 Johor Bahru & Singapore</p>
+</footer>
+
+</body>
+</html>
